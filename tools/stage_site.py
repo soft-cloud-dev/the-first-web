@@ -100,12 +100,16 @@ def stage(build_dir: Path, base_url: str) -> None:
         shutil.copy2(src, dst)
 
     motion_hash = hashlib.sha256((ROOT / "assets/static/motion.js").read_bytes()).hexdigest()[:10]
+    css_file = build_dir / "myst-theme.css"
+    css_hash = hashlib.sha256(css_file.read_bytes()).hexdigest()[:10] if css_file.is_file() else ""
     motion_tag = f'<script defer src="{prefix}/assets/static/motion.js?v={motion_hash}"></script>'
 
     for html_path in sorted(build_dir.rglob("*.html")):
         text = html_path.read_text(encoding="utf-8")
         updated = THEME_BLOCK_RE.sub(THEME_BLOCK_REPLACEMENT, text)
         updated = _rewrite_urls(updated, prefix)
+        if css_hash:
+            updated = updated.replace('myst-theme.css"', f'myst-theme.css?v={css_hash}"')
         if motion_tag not in updated and "</body>" in updated:
             updated = updated.replace("</body>", f"{motion_tag}</body>")
         if updated != text:

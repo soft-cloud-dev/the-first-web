@@ -1,8 +1,10 @@
 (() => {
   const scriptEl = document.currentScript || document.querySelector('script[src*="/assets/static/motion.js"]');
-  const base = scriptEl
-    ? new URL(scriptEl.src, window.location.href).pathname.replace(/\/assets\/static\/motion\.js$/, '')
+  const scriptUrl = scriptEl ? new URL(scriptEl.src, window.location.href) : null;
+  const base = scriptUrl
+    ? scriptUrl.pathname.replace(/\/assets\/static\/motion\.js$/, '')
     : '';
+  const ver = scriptUrl && scriptUrl.searchParams.get('v') ? `?v=${scriptUrl.searchParams.get('v')}` : '';
 
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionState = new WeakMap();
@@ -48,6 +50,7 @@
   const createAntigravityField = (heroArt) => {
     const canvas = document.createElement('canvas');
     canvas.className = 'ns-ag-canvas';
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:calc(100% - 2.6rem);pointer-events:none;z-index:2;';
     canvas.setAttribute('aria-hidden', 'true');
     heroArt.appendChild(canvas);
 
@@ -305,8 +308,8 @@
     const picture = scope.querySelector('img');
     if (!picture) return;
     const isHero = scope.classList.contains('hero-art');
-    const still = picture.dataset.still || `${base}/assets/${isHero ? 'junction-still.svg' : 'mark.svg'}`;
-    const animated = picture.dataset.animated || `${base}/assets/${isHero ? 'junction.svg' : 'mark-motion.svg'}`;
+    const still = picture.dataset.still || `${base}/assets/${isHero ? 'junction-still.svg' : 'mark.svg'}${ver}`;
+    const animated = picture.dataset.animated || `${base}/assets/${isHero ? 'junction.svg' : 'mark-motion.svg'}${ver}`;
     if (picture.dataset.still !== still) picture.dataset.still = still;
     if (picture.dataset.animated !== animated) picture.dataset.animated = animated;
 
