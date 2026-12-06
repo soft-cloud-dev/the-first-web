@@ -484,7 +484,25 @@
 
   media.addEventListener('change', () => syncAll(true));
 
-  const boot = () => requestAnimationFrame(() => syncAll());
+  const isHydrated = () => {
+    if (!window.__reactRouterContext) return true;
+    if (!window.__reactRouterDataRouter) return false;
+    const body = document.body;
+    if (!body) return false;
+    return Object.keys(body).some((k) => k.startsWith('__reactFiber$') || k.startsWith('__reactProps$'));
+  };
+
+  const boot = () => {
+    const deadline = performance.now() + 5000;
+    const waitAndSync = () => {
+      if (isHydrated() || performance.now() >= deadline) {
+        requestAnimationFrame(() => syncAll());
+      } else {
+        requestAnimationFrame(waitAndSync);
+      }
+    };
+    requestAnimationFrame(waitAndSync);
+  };
   if (document.readyState === 'complete') {
     boot();
   } else {
