@@ -33,7 +33,6 @@
       69% { transform: translate(0px, 0px) rotate(0deg); }
       100% { transform: translate(0px, 0px) rotate(0deg); }
     }
-    @media (prefers-reduced-motion: reduce) { .segment { animation: none; } }
   </style>
   <polygon id="top" class="segment" points="434.990000,139.000000 236.378391,139.000000 271.018313,199.000000 400.348929,199.000000" fill="#C14C4D"/>
   <polygon id="left" class="segment" points="47.010000,139.000000 146.314093,310.999460 180.953703,251.000000 116.292516,139.000000" fill="#C14C4D"/>

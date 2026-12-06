@@ -99,7 +99,16 @@ def stage(build_dir: Path, base_url: str) -> None:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
 
-    motion_hash = hashlib.sha256((ROOT / "assets/static/motion.js").read_bytes()).hexdigest()[:10]
+    hasher = hashlib.sha256()
+    for rel in (
+        "assets/static/motion.js",
+        "assets/junction.svg",
+        "assets/junction-still.svg",
+        "assets/mark.svg",
+        "assets/mark-motion.svg",
+    ):
+        hasher.update((ROOT / rel).read_bytes())
+    motion_hash = hasher.hexdigest()[:10]
     motion_tag = f'<script defer src="{prefix}/assets/static/motion.js?v={motion_hash}"></script>'
 
     for html_path in sorted(build_dir.rglob("*.html")):
