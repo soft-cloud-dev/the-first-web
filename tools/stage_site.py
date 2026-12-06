@@ -41,16 +41,51 @@ THEME_BLOCK_REPLACEMENT = (
     '  const theme = \'dark\';'
 )
 
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url={target}">
+<link rel="canonical" href="{target}">
+<title>Redirecting…</title>
+<script>window.location.replace({target_js});</script>
+</head>
+<body><a href="{target}">Continue to {target}</a></body>
+</html>
+"""
+
 
 def _rewrite_urls(text: str, prefix: str) -> str:
-    updated = text.replace('"/atlas"', f'"{prefix}/#atlas"').replace(
-        '"/notes"', f'"{prefix}/#notes"'
-    )
+    replacements = [
+        ('"/atlas"', f'"{prefix}/#atlas"'),
+        ('"/notes"', f'"{prefix}/#notes"'),
+        (r'\"/atlas\"', f'\\"{prefix}/#atlas\\"'),
+        (r'\"/notes\"', f'\\"{prefix}/#notes\\"'),
+    ]
     if prefix:
-        updated = updated.replace('"/assets/', f'"{prefix}/assets/').replace(
-            '"/tokens.css"', f'"{prefix}/tokens.css"'
+        replacements.extend(
+            [
+                ('"/assets/', f'"{prefix}/assets/'),
+                (r'\"/assets/', f'\\"{prefix}/assets/'),
+                ('"/tokens.css"', f'"{prefix}/tokens.css"'),
+                (r'\"/tokens.css\"', f'\\"{prefix}/tokens.css\\"'),
+            ]
         )
+    updated = text
+    for old, new in replacements:
+        updated = updated.replace(old, new)
     return updated
+
+
+def _write_redirects(build_dir: Path, prefix: str) -> None:
+    for slug in ("atlas", "notes"):
+        target = f"{prefix}/#{slug}"
+        target_dir = build_dir / slug
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (target_dir / "index.html").write_text(
+            REDIRECT_TEMPLATE.format(target=target, target_js=f'"{target}"'),
+            encoding="utf-8",
+        )
 
 
 def stage(build_dir: Path, base_url: str) -> None:
@@ -79,6 +114,8 @@ def stage(build_dir: Path, base_url: str) -> None:
         updated = _rewrite_urls(text, prefix)
         if updated != text:
             json_path.write_text(updated, encoding="utf-8")
+
+    _write_redirects(build_dir, prefix)
 
 
 if __name__ == "__main__":
