@@ -18,5 +18,6 @@ test -s _build/html/connectivity/index.html
 test -s _build/html/distributed-systems/index.html
 test -s _build/html/identity/index.html
 test -s _build/html/tokens.css
+test -s _build/html/favicon.ico
 test -s _build/html/assets/networks-identity-kit.zip
 echo "Build OK: _build/html"

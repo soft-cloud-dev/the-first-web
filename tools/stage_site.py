@@ -100,18 +100,14 @@ def stage(build_dir: Path, base_url: str) -> None:
         shutil.copy2(src, dst)
 
     motion_hash = hashlib.sha256((ROOT / "assets/static/motion.js").read_bytes()).hexdigest()[:10]
-    css_file = build_dir / "myst-theme.css"
-    css_hash = hashlib.sha256(css_file.read_bytes()).hexdigest()[:10] if css_file.is_file() else ""
     motion_tag = f'<script defer src="{prefix}/assets/static/motion.js?v={motion_hash}"></script>'
 
     for html_path in sorted(build_dir.rglob("*.html")):
         text = html_path.read_text(encoding="utf-8")
         updated = THEME_BLOCK_RE.sub(THEME_BLOCK_REPLACEMENT, text)
         updated = _rewrite_urls(updated, prefix)
-        if css_hash:
-            updated = updated.replace('myst-theme.css"', f'myst-theme.css?v={css_hash}"')
-        if motion_tag not in updated and "</body>" in updated:
-            updated = updated.replace("</body>", f"{motion_tag}</body>")
+        if motion_tag not in updated and "</head>" in updated:
+            updated = updated.replace("</head>", f"{motion_tag}</head>")
         if updated != text:
             html_path.write_text(updated, encoding="utf-8")
 
@@ -120,6 +116,10 @@ def stage(build_dir: Path, base_url: str) -> None:
         updated = _rewrite_urls(text, prefix)
         if updated != text:
             json_path.write_text(updated, encoding="utf-8")
+
+    favicon = build_dir / "favicon.ico"
+    if not favicon.is_file() or favicon.read_bytes()[:4] != b"\x00\x00\x01\x00":
+        raise SystemExit(f"Expected valid ICO binary at {favicon}")
 
     _write_redirects(build_dir, prefix)
 

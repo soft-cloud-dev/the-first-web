@@ -27,7 +27,7 @@ site:
       url: /identity
   options:
     style: assets/static/routing-atlas.css
-    favicon: assets/mark.svg
+    favicon: assets/favicon.ico
     logo: assets/mark.svg
     logo_dark: assets/mark.svg
     logo_alt: networks.solutions
