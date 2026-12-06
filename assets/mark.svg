@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="geometricPrecision">
+  <title>Eyebrow raise geometric mark</title>
+  
+  
+  <polygon id="top" class="segment" points="434.990000,139.000000 236.378391,139.000000 271.018313,199.000000 400.348929,199.000000" fill="#C14C4D"/>
+  <polygon id="left" class="segment" points="47.010000,139.000000 146.314093,310.999460 180.953703,251.000000 116.292516,139.000000" fill="#C14C4D"/>
+  <polygon id="bottom" class="segment" points="241.000000,475.000000 340.304405,303.000000 271.018313,303.000000 206.358027,414.998438" fill="#C14C4D"/>
+  <polygon points="94.36,77.01 163.64,37.01 264.09,211.00 465.00,211.00 465.00,291.00 264.09,291.00 163.64,464.99 94.36,424.99 194.81,251.00" fill="#E47D7F"/>
+</svg>

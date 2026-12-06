@@ -1,0 +1,39 @@
+version: 1
+project:
+  id: routing-atlas
+  title: Routing Atlas · networks.solutions
+  short_title: networks.solutions
+  description: A visual field guide to network infrastructure, connectivity, and distributed systems.
+  github: https://github.com/soft-cloud-dev/the-first-web
+  toc:
+    - file: index.md
+      title: Routing Atlas
+    - file: infrastructure.md
+      title: Infrastructure
+    - file: connectivity.md
+      title: Connectivity
+    - file: distributed-systems.md
+      title: Distributed systems
+    - file: identity.md
+      title: Visual identity
+site:
+  template: book-theme
+  nav:
+    - title: Atlas
+      url: /atlas
+    - title: Field notes
+      url: /notes
+    - title: Identity
+      url: /identity
+  options:
+    style: assets/static/routing-atlas.css
+    favicon: assets/mark.svg
+    logo: assets/mark.svg
+    logo_dark: assets/mark.svg
+    logo_alt: networks.solutions
+    logo_text: networks.solutions
+    hide_search: true
+    hide_title_block: true
+    hide_outline: true
+    hide_toc: true
+    hide_footer_links: true
