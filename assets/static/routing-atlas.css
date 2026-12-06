@@ -566,6 +566,7 @@ html.light .ns-page .hero h2 span {
   border-bottom: 1px solid var(--rule);
   min-height: 110px;
   aspect-ratio: 350 / 124;
+  overflow: hidden;
   display: grid;
   align-content: center;
 }

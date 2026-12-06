@@ -425,7 +425,7 @@
       if (forceReset || !motionState.has(btn)) {
         motionState.set(btn, media.matches);
       }
-      if (btn.hidden !== media.matches) btn.hidden = media.matches;
+      if (btn.hidden) btn.hidden = false;
       paintMotion(btn, motionState.get(btn));
     }
 
