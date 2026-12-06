@@ -423,7 +423,7 @@
 
     for (const btn of document.querySelectorAll('[data-motion]')) {
       if (forceReset || !motionState.has(btn)) {
-        motionState.set(btn, media.matches);
+        motionState.set(btn, false);
       }
       if (btn.hidden) btn.hidden = false;
       paintMotion(btn, motionState.get(btn));
@@ -472,7 +472,7 @@
   document.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-motion]');
     if (!btn) return;
-    const next = !(motionState.get(btn) ?? media.matches);
+    const next = !(motionState.get(btn) ?? false);
     motionState.set(btn, next);
     observer.disconnect();
     try {
