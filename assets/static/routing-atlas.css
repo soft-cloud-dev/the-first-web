@@ -459,6 +459,15 @@ html.light .ns-page .hero h2 span {
   margin: 1.85rem 0 .45rem !important;
 }
 
+.ns-page .ns-ag-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 2.6rem);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .ns-page .drawing-foot {
   border-top: 1px solid #373a38;
   color: #babcb6;
