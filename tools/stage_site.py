@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -98,7 +99,8 @@ def stage(build_dir: Path, base_url: str) -> None:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
 
-    motion_tag = f'<script defer src="{prefix}/assets/static/motion.js"></script>'
+    motion_hash = hashlib.sha256((ROOT / "assets/static/motion.js").read_bytes()).hexdigest()[:10]
+    motion_tag = f'<script defer src="{prefix}/assets/static/motion.js?v={motion_hash}"></script>'
 
     for html_path in sorted(build_dir.rglob("*.html")):
         text = html_path.read_text(encoding="utf-8")
